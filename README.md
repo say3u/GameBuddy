@@ -2,6 +2,8 @@
 #  GameBuddy | CS 514 Final Team Project
 Design Planning: https://docs.google.com/document/d/1SZhi5rWudaYoxWQ4refjZ3xmhEVcpnUgkQmJFg961Mw/edit?usp=sharing
 
+GitHub: https://github.com/say3u/GameBuddy
+
 Website Link: https://sites.google.com/view/gamebuddyfs
 
 Live app: https://gamebuddy-production.up.railway.app/
@@ -34,7 +36,7 @@ weekly) so you only get pinged about what you actually care about.
 
 ## Project structure
 ```
-multimedia-LMS/
+GameBuddy/
 ├── schema.sql            # THE database schema (tables, view, stored procedures)
 ├── init_db.py            # applies schema.sql to your db (no workbench needed)
 ├── check_prices.py       # checks due wishlist listings (see below)
@@ -133,7 +135,7 @@ It adds the per-item check table and updates the stored procedure. Existing
 watchlist items are due on their first run with the new scheduler.
 
 Use one scheduler per database. GitHub's
-[price check workflow](https://github.com/say3u/multimedia-LMS/actions/workflows/price-check.yml)
+[price check workflow](https://github.com/say3u/GameBuddy/actions/workflows/price-check.yml)
 polls every 15 minutes and uses the repository's external MySQL
 `DATABASE_URL` secret. Hourly and weekly checks happen on the first
 successful run at or after their due time. GitHub can delay scheduled runs.
