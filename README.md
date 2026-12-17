@@ -6,7 +6,9 @@ GitHub: https://github.com/say3u/GameBuddy
 
 Website Link: https://sites.google.com/view/gamebuddyfs
 
-Live app: https://gamebuddy-production.up.railway.app/
+Live app: offline. It ran on Railway during the semester, and the free trial
+ended after grading (Dec 2026). Screenshots are below, and you can run it
+yourself with the steps in [Run it locally](#run-it-locally).
 
 ## What it is
 A multi-user game wishlist manager and price tracker. Sites like gg.deals
@@ -17,6 +19,30 @@ mods, mobile). This app lets you build a wishlist across any platform, see
 current and historical prices, and organize games into your own notification
 categories (e.g. "hunting hard" checked hourly, vs. "someday maybe" checked
 weekly) so you only get pinged about what you actually care about.
+
+## Screenshots
+| | |
+|---|---|
+| <img src="images/screenshots/landing.png" alt="Landing page" width="400"> | <img src="images/screenshots/dashboard.png" alt="Dashboard with watchlist" width="400"> |
+| Landing page | Dashboard and watchlist |
+| <img src="images/screenshots/game.png" alt="Game page with prices from every store and price history" width="400"> | <img src="images/screenshots/search.png" alt="Search results" width="400"> |
+| Game page: every store's price and the price history chart | Search |
+| <img src="images/screenshots/feed.png" alt="Friends feed" width="400"> | <img src="images/screenshots/phone.png" alt="Phone layout" width="200"> |
+| Friends feed | Phone layout |
+
+Screenshots are from a local copy with demo accounts.
+
+## Results
+Measured with `benchmarks/benchmark.py` on MySQL 8 (median of 9 runs, up to
+1M price history rows). Raw numbers are in `benchmarks/results/`.
+
+| Test | Result |
+|------|--------|
+| Price history for one game, 1M rows | 1,884 ms without the index, 0.72 ms with it (about 2,600x faster) |
+| 8 price checks of the same games at once | separate statements sent wrong alerts in 10 of 10 runs, `record_price_check` in 0 of 10 |
+| Normalized vs flat schema | flat design was 69% bigger (128 MB vs 76 MB), and renaming a game changed 92 rows instead of 1 |
+
+<img src="benchmarks/results/scaling.png" alt="Query time as price history grows, with and without the index" width="600">
 
 ## Team
 - David Nguyen - Team lead, floats across database, backend, and testing/benchmarking
